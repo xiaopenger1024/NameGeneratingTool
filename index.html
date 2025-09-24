@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中文取名神器 - 智能取名助手</title>
+    <meta name="description" content="专业的中文取名工具，结合五行、生肖、诗词等多维度智能推荐好名字">
+    <meta name="keywords" content="中文取名,宝宝取名,起名工具,五行取名,生肖取名">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 头部 -->
+        <header class="header">
+            <h1 class="title">中文取名神器</h1>
+            <p class="subtitle">智能取名 · 传承文化 · 寓意深远</p>
+        </header>
+
+        <!-- 导航 -->
+        <nav class="nav">
+            <button class="nav-btn active" data-page="home">首页</button>
+            <button class="nav-btn" data-page="generate">智能取名</button>
+            <button class="nav-btn" data-page="favorites">我的收藏</button>
+            <button class="nav-btn" data-page="about">关于我们</button>
+        </nav>
+
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <!-- 首页 -->
+            <div id="home" class="page active">
+                <div class="hero">
+                    <h2>为宝宝取个好名字</h2>
+                    <p>结合传统文化与现代智能算法，为您的宝宝推荐寓意美好的名字</p>
+                    <button class="primary-btn" onclick="showPage('generate')">开始取名</button>
+                </div>
+
+                <div class="features">
+                    <div class="feature-card">
+                        <h3>五行分析</h3>
+                        <p>根据生辰八字分析五行缺失，推荐补五行的吉祥名字</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>生肖匹配</h3>
+                        <p>结合生肖特性，推荐与生肖相合的名字</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>诗词取名</h3>
+                        <p>从经典诗词中提取优美词汇，寓意深远</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>音律优美</h3>
+                        <p>智能检测音律和谐，避免谐音不佳</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 取名页面 -->
+            <div id="generate" class="page">
+                <div class="form-section">
+                    <h2>请填写基本信息</h2>
+                    <form id="nameForm">
+                        <div class="form-group">
+                            <label for="surname">姓氏：</label>
+                            <input type="text" id="surname" name="surname" placeholder="请输入姓氏" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>性别：</label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="gender" value="male" required>
+                                    <span>男孩</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="gender" value="female" required>
+                                    <span>女孩</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>出生时间：</label>
+                            <div class="birth-time-group">
+                                <div class="birth-row">
+                                    <select id="birthYear" name="birthYear" required>
+                                        <option value="">年份</option>
+                                    </select>
+                                    <select id="birthMonth" name="birthMonth" required>
+                                        <option value="">月份</option>
+                                        <option value="1">1月</option>
+                                        <option value="2">2月</option>
+                                        <option value="3">3月</option>
+                                        <option value="4">4月</option>
+                                        <option value="5">5月</option>
+                                        <option value="6">6月</option>
+                                        <option value="7">7月</option>
+                                        <option value="8">8月</option>
+                                        <option value="9">9月</option>
+                                        <option value="10">10月</option>
+                                        <option value="11">11月</option>
+                                        <option value="12">12月</option>
+                                    </select>
+                                    <select id="birthDay" name="birthDay" required>
+                                        <option value="">日期</option>
+                                    </select>
+                                </div>
+                                <div class="birth-row">
+                                    <select id="birthHour" name="birthHour">
+                                        <option value="">时辰（可选）</option>
+                                        <option value="0">子时 (23:00-01:00)</option>
+                                        <option value="1">丑时 (01:00-03:00)</option>
+                                        <option value="3">寅时 (03:00-05:00)</option>
+                                        <option value="5">卯时 (05:00-07:00)</option>
+                                        <option value="7">辰时 (07:00-09:00)</option>
+                                        <option value="9">巳时 (09:00-11:00)</option>
+                                        <option value="11">午时 (11:00-13:00)</option>
+                                        <option value="13">未时 (13:00-15:00)</option>
+                                        <option value="15">申时 (15:00-17:00)</option>
+                                        <option value="17">酉时 (17:00-19:00)</option>
+                                        <option value="19">戌时 (19:00-21:00)</option>
+                                        <option value="21">亥时 (21:00-23:00)</option>
+                                    </select>
+                                    <select id="calendarType" name="calendarType">
+                                        <option value="solar">公历</option>
+                                        <option value="lunar">农历</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="nameLength">名字字数：</label>
+                            <select id="nameLength" name="nameLength">
+                                <option value="2">两个字</option>
+                                <option value="3">三个字</option>
+                                <option value="1">一个字</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="style">取名风格：</label>
+                            <select id="style" name="style">
+                                <option value="balanced">平衡风格</option>
+                                <option value="traditional">传统经典</option>
+                                <option value="modern">现代简约</option>
+                                <option value="poetic">诗词雅致</option>
+                                <option value="lucky">吉祥如意</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="primary-btn">生成名字</button>
+                    </form>
+                </div>
+
+                <!-- 八字分析结果 -->
+                <div id="baziAnalysis" class="bazi-section" style="display: none;">
+                    <h2>八字分析结果</h2>
+                    <div id="baziContent" class="bazi-content"></div>
+                </div>
+
+                <!-- 结果展示区 -->
+                <div id="results" class="results-section" style="display: none;">
+                    <h2>为您推荐的名字</h2>
+                    <div id="nameList" class="name-list"></div>
+                    <div class="pagination">
+                        <button id="prevPage" class="secondary-btn">上一页</button>
+                        <span id="pageInfo">第 1 页</span>
+                        <button id="nextPage" class="secondary-btn">下一页</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 收藏页面 -->
+            <div id="favorites" class="page">
+                <h2>我的收藏</h2>
+                <div id="favoritesList" class="favorites-list">
+                    <p class="empty-message">暂无收藏的名字</p>
+                </div>
+            </div>
+
+            <!-- 关于页面 -->
+            <div id="about" class="page">
+                <h2>关于中文取名神器</h2>
+                <div class="about-content">
+                    <p>中文取名神器是一款专业的智能取名工具，结合了传统文化精髓和现代智能算法。</p>
+
+                    <h3>功能特色</h3>
+                    <ul>
+                        <li>五行八字分析，科学推荐</li>
+                        <li>生肖特性匹配，吉祥如意</li>
+                        <li>经典诗词取名，文化底蕴</li>
+                        <li>音律优美检测，朗朗上口</li>
+                        <li>寓意深度解读，美好祝愿</li>
+                    </ul>
+
+                    <h3>使用说明</h3>
+                    <ol>
+                        <li>输入宝宝姓氏和基本信息</li>
+                        <li>选择取名偏好和风格</li>
+                        <li>点击生成获取推荐名字</li>
+                        <li>查看详细寓意和分析</li>
+                        <li>收藏喜欢的名字</li>
+                    </ol>
+
+                    <h3>联系我们</h3>
+                    <p>如有任何建议或问题，欢迎联系我们。</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <p>&copy; 2024 中文取名神器. 传承文化，寄托美好</p>
+        </footer>
+    </div>
+
+    <!-- 名字详情模态框 -->
+    <div id="nameModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="bazi.js"></script>
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
